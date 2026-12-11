@@ -190,8 +190,8 @@ export function HorizonMenuDrawer({
         className="absolute top-0 left-0 right-0 z-20 flex items-end justify-center pb-3 overflow-hidden border-b rounded-none pointer-events-none h-1/2 sm:pb-5 border-[#2effb5]/25 bg-zinc-950 will-change-transform"
       >
         <div ref={curtainTextTopRef} className="px-6 text-center">
-          <span className="block font-extrabold text-[clamp(1.65rem,7.2vw,6rem)] leading-tight tracking-tight uppercase text-zinc-100">
-            CZAS TO
+          <span className="uppercase block font-extrabold text-[clamp(1.65rem,7.2vw,6rem)] leading-tight tracking-tight uppercase text-zinc-100">
+            E-pablo
           </span>
         </div>
       </div>
@@ -203,8 +203,8 @@ export function HorizonMenuDrawer({
         className="absolute bottom-0 left-0 right-0 z-20 flex items-start justify-center pt-3 overflow-hidden border-t rounded-none pointer-events-none h-1/2 sm:pt-5 border-[#2effb5]/25 bg-zinc-950 will-change-transform"
       >
         <div ref={curtainTextBottomRef} className="px-6 text-center">
-          <span className="block text-[clamp(1.65rem,7.2vw,6rem)] leading-tight font-extrabold tracking-tight uppercase text-[#2effb5]">
-            NAJCENNIEJSZA WALUTA
+          <span className="uppercase block text-[clamp(1.65rem,7.2vw,6rem)] leading-tight font-extrabold tracking-tight uppercase text-[#2effb5]">
+            Studio interaktywne
           </span>
         </div>
       </div>
@@ -243,7 +243,7 @@ export function HorizonMenuDrawer({
         </div>
 
         {/* Pełna szerokość i wysokość bez max-w-7xl */}
-        <div className="relative flex-1 w-full">
+        <div className="relative flex-1 w-full min-h-0">
           <HorizonSteeringStage
             items={NAVIGATION_ITEMS}
             isListening={isOpen}

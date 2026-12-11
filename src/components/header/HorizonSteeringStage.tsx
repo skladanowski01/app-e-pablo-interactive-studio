@@ -32,16 +32,13 @@ interface CurvedButtonGeometry {
 
 const R_IN = 158;
 const R_OUT = 222;
-const R_MID = (R_IN + R_OUT) / 2; // 190
-const CAP_RADIUS = (R_OUT - R_IN) / 2; // 32
+const R_MID = (R_IN + R_OUT) / 2;
+const CAP_RADIUS = (R_OUT - R_IN) / 2;
 
 function fmt(n: number): string {
   return n.toFixed(2);
 }
 
-/**
- * Konwertuje kąt zegarowy (0° = godzina 12:00, zgodnie ze wskazówkami zegara) na współrzędne SVG.
- */
 function clockPolar(r: number, clockDeg: number): { x: number; y: number } {
   const rad = ((clockDeg - 90) * Math.PI) / 180;
   return {
@@ -50,10 +47,6 @@ function clockPolar(r: number, clockDeg: number): { x: number; y: number } {
   };
 }
 
-/**
- * Buduje wygiętą pigułkę dopasowaną do krzywizny obwodu powiększonej kuli,
- * wraz z dwoma łukami tekstu (CW dla górnej połowy, CCW dla dolnej).
- */
 function buildCurvedPillGeometry(
   index: number,
   baseAngle: number,
@@ -145,65 +138,14 @@ export function HorizonSteeringStage({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className="relative flex flex-col items-center justify-center w-full h-full gap-4 overflow-hidden select-none cursor-grab touch-none active:cursor-grabbing xl:gap-0"
+      className="relative flex flex-col items-center justify-center w-full h-full gap-2 px-4 py-2 overflow-hidden select-none cursor-grab touch-none active:cursor-grabbing"
     >
       <HorizonNavigationSvg />
 
-      {/* Lewa kolumna — spokojny, minimalistyczny kontekst z bezpiecznym marginesem */}
-      <div className="pointer-events-none hidden xl:flex flex-col gap-1.5 absolute left-10 2xl:left-16 top-1/2 -translate-y-1/2 max-w-[200px]">
-        <span className="font-mono text-[11px] tracking-widest uppercase text-[#2effb5]/80">
-          Nawigacja
-        </span>
-        <p className="text-xs leading-relaxed text-zinc-400">
-          Obróć tarczę lub wybierz sekcję, aby przejść dalej.
-        </p>
-      </div>
-
-      {/* Prawa kolumna — wyrównane sterowanie z bezpiecznym marginesem */}
-      <div
-        onPointerDown={(e) => e.stopPropagation()}
-        className="absolute z-30 flex-col items-end hidden gap-3 -translate-y-1/2 right-10 2xl:right-16 top-1/2 xl:flex"
-      >
-        <span className="font-mono text-xs tracking-widest uppercase text-zinc-400">
-          <strong className="text-[#2effb5]">0{activeIndex + 1}</strong> / 0
-          {items.length}
-        </span>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={stepPrev}
-            aria-label="Poprzednia sekcja"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:border-[#2effb5]/60 hover:text-[#2effb5] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2effb5]"
-          >
-            <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={stepNext}
-            aria-label="Następna sekcja"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:border-[#2effb5]/60 hover:text-[#2effb5] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2effb5]"
-          >
-            <ChevronRight className="w-5 h-5" aria-hidden="true" />
-          </button>
-        </div>
-
-        {activeItem && (
-          <button
-            type="button"
-            onClick={() => handleNavigateToHref(activeItem.href)}
-            className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-[#2effb5]/40 bg-[#0c2b21]/80 px-4 py-2 text-xs font-semibold text-[#c7ffeb] hover:bg-[#2effb5] hover:text-zinc-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2effb5]"
-          >
-            <span>Otwórz: {activeItem.label}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
-        )}
-      </div>
-
-      {/* CENTRALNA SCENA KULI I WYGIĘTYCH PRZYCISKÓW */}
+      {/* CENTRALNA SCENA KULI I WYGIĘTYCH PRZYCISKÓW — MAKSYMALNY ROZMIAR */}
       <div
         ref={wheelCenterRef}
-        className="relative flex items-center justify-center w-[min(86vw,56dvh)] h-[min(86vw,56dvh)] xl:w-[min(90vw,72dvh)] xl:h-[min(90vw,72dvh)] max-w-[784px] max-h-[784px] shrink-0"
+        className="relative flex items-center justify-center w-[min(92vw,72dvh)] h-[min(92vw,72dvh)] xl:w-[min(92vw,78dvh)] xl:h-[min(92vw,78dvh)] max-w-[860px] max-h-[860px] shrink-0"
       >
         {/* Licznik 0%–100% podczas ładowania podstrony */}
         <div
@@ -269,7 +211,6 @@ export function HorizonSteeringStage({
             </linearGradient>
           </defs>
 
-          {/* Zewnętrzny łuk postępu ładowania nowej strony */}
           <circle
             ref={progressCircleRef}
             cx="0"
@@ -287,7 +228,6 @@ export function HorizonSteeringStage({
             }`}
           />
 
-          {/* Obracająca się grupa 8 wygiętych przycisków */}
           <g transform={`rotate(${rotationDeg.toFixed(2)})`}>
             {curvedButtons.map((btn) => {
               const item = items[btn.index];
@@ -378,16 +318,13 @@ export function HorizonSteeringStage({
               '0 28px 70px -12px rgba(0, 0, 0, 0.92), 0 0 46px rgba(46, 255, 181, 0.16), inset 0 1px 1px rgba(184, 255, 229, 0.38), inset 0 -22px 40px rgba(0, 0, 0, 0.85)',
           }}
         >
-          {/* Pełnowymiarowa tarcza zegara — aktywna tylko gdy menu jest otwarte */}
           <div className="absolute inset-0 pointer-events-none">
             <OrbitalClockDial isActive={isListening} />
           </div>
 
-          {/* Opis w centrum tarczy dopasowany do 375px */}
           {activeItem && (
             <div className="relative z-10 max-w-[62%] px-2">
               <h2 className="sr-only">{activeItem.label}</h2>
-
               <p className="text-[11px] font-bold leading-tight text-white line-clamp-3 sm:text-sm md:text-base">
                 {activeItem.description}
               </p>
@@ -396,11 +333,11 @@ export function HorizonSteeringStage({
         </div>
       </div>
 
-      {/* Mobilny pasek sterowania pod kołem (widoczny poniżej xl) */}
+      {/* SPÓJNY PASEK STEROWANIA POD KOŁEM */}
       {activeItem && (
         <div
           onPointerDown={(e) => e.stopPropagation()}
-          className="relative z-30 flex items-center justify-center w-full max-w-sm gap-2.5 px-2 xl:hidden"
+          className="relative z-30 flex items-center justify-center w-full max-w-sm gap-2.5 shrink-0"
         >
           <button
             type="button"
