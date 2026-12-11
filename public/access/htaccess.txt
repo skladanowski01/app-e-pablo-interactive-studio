@@ -1,0 +1,55 @@
+# ----------------------------------------------------------------------
+# 1. Wyłączenie blokad LiteSpeed dla katalogu .well-known
+# ----------------------------------------------------------------------
+<IfModule Litespeed>
+  RewriteEngine On
+  RewriteRule ^\.well-known/ - [E=noconntimeout:1,E=noabort:1,L]
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 2. Poprawne typy MIME i nagłówki CORS
+# ----------------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType application/json;charset=utf-8 .json
+  AddType text/plain;charset=utf-8 .txt
+  AddType text/markdown;charset=utf-8 .md
+  AddType application/xml;charset=utf-8 .xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(json|txt|xml)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Accept, Authorization, X-Requested-With"
+  </FilesMatch>
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 3. Własna strona 404 z Next.js
+# ----------------------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# ----------------------------------------------------------------------
+# 4. Obsługa ścieżek, HTTPS i plików statycznych
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Bezpośredni dostęp do folderu .well-known (odnawianie SSL)
+  RewriteCond %{REQUEST_URI} ^/\.well-known/ [NC]
+  RewriteRule ^ - [L]
+
+  # Wymuszenie HTTPS oraz usunięcie "www." (kanoniczny adres https://e-pablo.pl)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://e-pablo.pl%{REQUEST_URI} [R=301,L]
+
+  # Bezpośredni dostęp do manifestów i mapy witryny
+  RewriteRule ^(robots\.txt|sitemap\.xml|llms\.txt|ai-catalog\.json)$ - [L]
+
+  # Jeśli plik (w tym .php) lub katalog fizycznie istnieje, serwuj go bezpośrednio
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+</IfModule>
