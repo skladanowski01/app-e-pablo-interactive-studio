@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     'PageSpeed 95+',
     'Google Firma',
   ],
+  verification: {
+  google: '9f3f4d30355d8790',
+  },
   authors: [{ name: 'Paweł Składanowski', url: 'https://e-pablo.pl' }],
   creator: 'Paweł Składanowski',
   robots: {
