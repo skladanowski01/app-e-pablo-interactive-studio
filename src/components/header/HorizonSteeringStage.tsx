@@ -149,23 +149,26 @@ export function HorizonSteeringStage({
     >
       <HorizonNavigationSvg />
 
-      {/* Lewa kolumna kontekstowa (widoczna od xl, by nie kolidować z powiększoną kulą) */}
-      <div className="pointer-events-none hidden xl:flex flex-col gap-3 absolute left-0 top-1/2 -translate-y-1/2 font-mono text-[11px] tracking-wider uppercase text-zinc-500">
-        <span className="text-[#2effb5]/80">E-PABLO // STUDIO</span>
-        <span>Lokalizacja: Rzeszów / PL</span>
-        <span>Standard: WCAG 2.2 AA</span>
-        <span>Wydajność: 95+ Lighthouse</span>
+      {/* Lewa kolumna — spokojny, minimalistyczny kontekst z bezpiecznym marginesem */}
+      <div className="pointer-events-none hidden xl:flex flex-col gap-1.5 absolute left-10 2xl:left-16 top-1/2 -translate-y-1/2 max-w-[200px]">
+        <span className="font-mono text-[11px] tracking-widest uppercase text-[#2effb5]/80">
+          Nawigacja
+        </span>
+        <p className="text-xs leading-relaxed text-zinc-400">
+          Obróć tarczę lub wybierz sekcję, aby przejść dalej.
+        </p>
       </div>
 
-      {/* Prawa kolumna sterowania krokowego (desktop xl+) */}
+      {/* Prawa kolumna — wyrównane sterowanie z bezpiecznym marginesem */}
       <div
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute right-0 z-30 flex-col items-end hidden gap-3 -translate-y-1/2 xl:flex top-1/2"
+        className="absolute z-30 flex-col items-end hidden gap-3 -translate-y-1/2 right-10 2xl:right-16 top-1/2 xl:flex"
       >
         <span className="font-mono text-xs tracking-widest uppercase text-zinc-400">
           <strong className="text-[#2effb5]">0{activeIndex + 1}</strong> / 0
           {items.length}
         </span>
+
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -184,6 +187,17 @@ export function HorizonSteeringStage({
             <ChevronRight className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
+
+        {activeItem && (
+          <button
+            type="button"
+            onClick={() => handleNavigateToHref(activeItem.href)}
+            className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-[#2effb5]/40 bg-[#0c2b21]/80 px-4 py-2 text-xs font-semibold text-[#c7ffeb] hover:bg-[#2effb5] hover:text-zinc-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2effb5]"
+          >
+            <span>Otwórz: {activeItem.label}</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       {/* CENTRALNA SCENA KULI I WYGIĘTYCH PRZYCISKÓW */}
