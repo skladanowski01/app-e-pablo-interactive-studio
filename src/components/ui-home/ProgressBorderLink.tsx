@@ -79,6 +79,7 @@ export function ProgressBorderLink({
   return (
     <Link
       href={href}
+      prefetch={false}
       draggable={false}
       aria-busy={isNavigating}
       onPointerDown={(e) => e.stopPropagation()}

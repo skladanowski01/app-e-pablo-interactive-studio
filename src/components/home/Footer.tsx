@@ -39,6 +39,7 @@ export function Footer() {
             <div className="space-y-4 md:col-span-5">
               <Link
                 href="/"
+                prefetch={false}
                 className="inline-flex items-center min-h-[var(--md-sys-target-min)] font-mono text-base font-bold tracking-wider uppercase transition-colors rounded text-[var(--md-sys-color-on-surface)] hover:text-[var(--md-sys-color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring)]"
               >
                 <span>E-Pablo.pl</span>
@@ -113,6 +114,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      prefetch={false}
                       className="inline-flex items-center min-h-[var(--md-sys-target-min)] py-1 md-body-md rounded text-[var(--md-sys-color-on-surface-variant)] md-inline-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring)]"
                     >
                       <span>{item.label}</span>
@@ -193,6 +195,7 @@ export function Footer() {
 
               <Link
                 href="/kontakt"
+                prefetch={false}
                 className="inline-flex items-center gap-1 min-h-[var(--md-sys-target-min)] rounded text-[var(--md-sys-color-on-surface)] md-inline-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring)]"
               >
                 <span>Darmowa wycena</span>

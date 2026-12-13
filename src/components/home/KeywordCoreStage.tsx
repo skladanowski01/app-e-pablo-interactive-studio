@@ -312,7 +312,7 @@ export function KeywordCoreStage() {
         gsap.set(ballBtnEl, { x: 0, y: deltaY, scale: 1, opacity: 1, zIndex: 20 });
       }
       if (arrowEl) gsap.set(arrowEl, { opacity: 1, scale: 1 });
-      if (labelEl) gsap.set(labelEl, { opacity: 1, x: 0 });
+      if (labelEl) gsap.set(labelEl, { opacity: 1, x: 0, y: 0 });
       return;
     }
 
@@ -371,7 +371,6 @@ export function KeywordCoreStage() {
           ease: 'sine.out',
           force3D: true,
         })
-        .set(ballBtnEl, { zIndex: 0 })
         .to(ballBtnEl, {
           x: 0,
           y: deltaY,
@@ -379,6 +378,12 @@ export function KeywordCoreStage() {
           duration: 1.45,
           ease: 'power2.in',
           force3D: true,
+          onUpdate: () => {
+            const currentY = Number(gsap.getProperty(ballBtnEl, 'y'));
+            if (currentY >= 6 && ballBtnEl.style.zIndex !== '0') {
+              ballBtnEl.style.zIndex = '0';
+            }
+          },
         })
         .set(ballBtnEl, { zIndex: 20 })
         .add(() => {
@@ -403,7 +408,7 @@ export function KeywordCoreStage() {
         )
         .to(
           labelEl,
-          { opacity: 1, x: 0, duration: 0.5, ease: 'power2.out', force3D: true },
+          { opacity: 1, x: 0, y: 0, duration: 0.5, ease: 'power2.out', force3D: true },
           '-=0.25'
         )
         .add(() => {
@@ -1210,9 +1215,9 @@ export function KeywordCoreStage() {
         </button>
       </div>
 
-      {/* Dolny pasek dokowania — równo z osią przycisków Hero */}
+      {/* Dolny pasek dokowania — na mobile napis pod kulką, na desktopie obok */}
       <div className="flex items-center justify-center w-full min-h-[var(--md-sys-target-comfortable)] mt-4 lg:mt-6">
-        <div className="relative flex items-center justify-center">
+        <div className="relative flex flex-col items-center justify-center lg:flex-row">
           <div
             ref={dockSlotRef}
             aria-hidden="true"
@@ -1221,7 +1226,7 @@ export function KeywordCoreStage() {
           <span
             ref={dockLabelRef}
             aria-hidden="true"
-            className="absolute ml-3 font-mono uppercase opacity-0 select-none md-label-sm left-full whitespace-nowrap text-[var(--md-sys-color-on-surface-muted)]"
+            className="mt-2.5 font-mono uppercase opacity-0 select-none md-label-sm whitespace-nowrap text-[var(--md-sys-color-on-surface-muted)] lg:mt-0 lg:ml-3 lg:absolute lg:left-full"
           >
             Przewiń niżej
           </span>

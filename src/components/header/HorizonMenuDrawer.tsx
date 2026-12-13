@@ -215,23 +215,25 @@ export function HorizonMenuDrawer({
         className="relative z-30 flex flex-col justify-between w-full h-full will-change-transform"
       >
         {/* Górny pasek — padding tylko tutaj, żeby tekst i zegar nie dotykały krawędzi */}
-        <div className="flex items-center justify-between w-full px-6 py-4 border-b md:px-16 sm:py-6 border-zinc-800/80">
-          <div className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-zinc-400">
+        <div className="flex items-center justify-between w-full gap-3 px-6 py-4 border-b md:px-16 sm:py-6 border-zinc-800/80">
+          <div className="inline-flex items-center min-w-0 gap-2 font-mono text-[11px] sm:text-xs tracking-wider sm:tracking-widest uppercase text-zinc-400">
             {isRoutePending ? (
               <>
                 <Loader2
-                  className="w-4 h-4 text-[#2effb5] animate-spin"
+                  className="w-4 h-4 text-[#2effb5] animate-spin shrink-0"
                   aria-hidden="true"
                 />
-                <span className="text-[#2effb5]">Ładowanie sekcji...</span>
+                <span className="truncate text-[#2effb5]">
+                  Ładowanie sekcji...
+                </span>
               </>
             ) : (
               <>
-                <span>E-Pablo Studio Interaktywne</span>
+                <span className="truncate">E-Pablo Studio</span>
                 <span
                   ref={heartRef}
                   aria-hidden="true"
-                  className="inline-block text-sm leading-none will-change-transform"
+                  className="inline-block text-sm leading-none shrink-0 will-change-transform"
                 >
                   💚
                 </span>
@@ -240,7 +242,7 @@ export function HorizonMenuDrawer({
           </div>
 
           <ClockNavButton isOpen={isOpen} onToggle={onClose} />
-        </div>
+        </div>  
 
         {/* Pełna szerokość i wysokość bez max-w-7xl */}
         <div className="relative flex-1 w-full min-h-0">

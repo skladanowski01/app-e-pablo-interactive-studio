@@ -1,11 +1,12 @@
 // src/components/blog/SavedPostsDrawer.tsx
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   BookmarkCheck,
   Check,
+  CheckCircle2,
   Copy,
   ExternalLink,
   Link2,
@@ -46,7 +47,9 @@ function DrawerPanel({
 
   const [sendingEmail, setSendingEmail] = useState<boolean>(false);
   const [emailStatus, setEmailStatus] = useState<string | null>(null);
+  const [submittedEmail, setSubmittedEmail] = useState<string>('');
   const [emailError, setEmailError] = useState<string | null>(null);
+  const successRef = useRef<HTMLDivElement | null>(null);
 
   const savedPosts = useMemo(() => {
     const bySlug = new Map(allPosts.map((post) => [post.slug, post]));
@@ -79,6 +82,15 @@ function DrawerPanel({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
+  useEffect(() => {
+    if (emailStatus && successRef.current) {
+      successRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }
+  }, [emailStatus]);
+
   const handleCopyText = async () => {
     const ok = await copyToClipboard(body);
     if (ok) {
@@ -102,12 +114,14 @@ function DrawerPanel({
     setEmailStatus(null);
     setEmailError(null);
 
+    const trimmedEmail = recipientEmail.trim();
+
     try {
       const response = await fetch('/api/blog-notebook.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          recipientEmail: recipientEmail.trim(),
+          recipientEmail: trimmedEmail,
           note: customNote.trim(),
           packUrl: notebookSharePayload.url,
           posts: savedPosts.map((post) => ({
@@ -133,7 +147,9 @@ function DrawerPanel({
       } | null;
 
       if (response.ok && data?.ok) {
+        setSubmittedEmail(trimmedEmail);
         setEmailStatus(data.message ?? 'Paczka została wysłana na e-mail.');
+        setRecipientEmail('');
         return;
       }
 
@@ -302,107 +318,136 @@ function DrawerPanel({
             </ul>
 
             {/* Notatka i wysyłka na e-mail */}
-            <div className="p-3.5 mt-4 space-y-2.5 border rounded-xl border-[var(--md-sys-color-outline-variant,#232a28)] bg-[var(--md-sys-color-surface-container-low,#0c100f)]">
-              <h3 className="font-mono text-[11px] uppercase tracking-wider text-[var(--md-sys-color-primary,#2effb5)]">
-                Notatka i wysyłka e-mail
-              </h3>
-
-              <div>
-                <label
-                  htmlFor="notebook-note"
-                  className="block mb-1 text-[11px] text-[var(--md-sys-color-on-surface-variant,#c4cbc8)]"
-                >
-                  Notatka (dopisze się do linku paczki i maila)
-                </label>
-                <textarea
-                  id="notebook-note"
-                  rows={2}
-                  value={customNote}
-                  onChange={(e) => setCustomNote(e.target.value)}
-                  placeholder="np. Przeczytaj przed startem strony..."
-                  className="w-full px-3 py-1.5 text-xs border rounded-lg bg-[var(--md-sys-color-surface,#09090b)] border-[var(--md-sys-color-outline,#5d6663)] text-[var(--md-sys-color-on-surface,#f1f3f2)] placeholder:text-[var(--md-sys-color-on-surface-muted,#9ca3af)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
+            {emailStatus ? (
+              <div
+                ref={successRef}
+                role="status"
+                aria-live="polite"
+                className="px-4 py-8 mt-4 text-center"
+              >
+                <CheckCircle2
+                  className="w-10 h-10 mx-auto mb-3 text-[#2effb5]"
+                  aria-hidden="true"
                 />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="notebook-email"
-                  className="block mb-1 text-[11px] text-[var(--md-sys-color-on-surface-variant,#c4cbc8)]"
-                >
-                  E-mail odbiorcy (opcjonalnie)
-                </label>
-                <input
-                  id="notebook-email"
-                  type="email"
-                  value={recipientEmail}
-                  onChange={(e) => setRecipientEmail(e.target.value)}
-                  placeholder="np. kontakt@twoja-firma.pl"
-                  className="w-full h-9 px-3 text-xs border rounded-lg bg-[var(--md-sys-color-surface,#09090b)] border-[var(--md-sys-color-outline,#5d6663)] text-[var(--md-sys-color-on-surface,#f1f3f2)] placeholder:text-[var(--md-sys-color-on-surface-muted,#9ca3af)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                <button
-                  type="button"
-                  disabled={sendingEmail}
-                  onClick={handleSendNotebookEmail}
-                  className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold transition-colors rounded-lg cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed bg-[var(--md-sys-color-primary,#2effb5)] text-[var(--md-sys-color-on-primary,#041f16)] hover:bg-[var(--md-sys-color-primary-hover,#5cffc4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
-                >
-                  {sendingEmail ? (
-                    <Loader2
-                      className="w-3.5 h-3.5 animate-spin shrink-0"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <Send className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  )}
-                  <span>{sendingEmail ? 'Wysyłanie...' : 'Wyślij e-mail'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleCopyText}
-                  className="inline-flex items-center gap-1.5 h-9 px-3 text-xs font-medium border rounded-lg cursor-pointer border-[var(--md-sys-color-outline,#5d6663)] bg-[var(--md-sys-color-surface-container,#121716)] text-[var(--md-sys-color-on-surface,#f1f3f2)] hover:border-[var(--md-sys-color-primary,#2effb5)] hover:text-[var(--md-sys-color-primary,#2effb5)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
-                >
-                  {copiedText ? (
+                <h3 className="text-lg font-bold text-zinc-100">
+                  Dziękuję! Paczka została wysłana.
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                  {submittedEmail ? (
                     <>
-                      <Check
-                        className="w-3.5 h-3.5 text-[var(--md-sys-color-primary,#2effb5)] shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>Skopiowano</span>
+                      Zestaw wybranych poradników trafił na adres{' '}
+                      <strong className="break-all text-zinc-100">
+                        {submittedEmail}
+                      </strong>
+                      .
                     </>
                   ) : (
-                    <>
-                      <Copy
-                        className="w-3.5 h-3.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>Kopiuj listę</span>
-                    </>
+                    emailStatus
                   )}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setEmailStatus(null)}
+                  className="px-4 py-2 mt-5 text-xs font-semibold tracking-wider uppercase transition-colors rounded-lg cursor-pointer bg-zinc-100 text-zinc-950 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2effb5]"
+                >
+                  Wyślij na inny adres
                 </button>
               </div>
+            ) : (
+              <div className="p-3.5 mt-4 space-y-2.5 border rounded-xl border-[var(--md-sys-color-outline-variant,#232a28)] bg-[var(--md-sys-color-surface-container-low,#0c100f)]">
+                <h3 className="font-mono text-[11px] uppercase tracking-wider text-[var(--md-sys-color-primary,#2effb5)]">
+                  Notatka i wysyłka e-mail
+                </h3>
 
-              {emailStatus && (
-                <p
-                  role="status"
-                  aria-live="polite"
-                  className="pt-1 font-mono text-[11px] text-[var(--md-sys-color-primary,#2effb5)]"
-                >
-                  {emailStatus}
-                </p>
-              )}
+                <div>
+                  <label
+                    htmlFor="notebook-note"
+                    className="block mb-1 text-[11px] text-[var(--md-sys-color-on-surface-variant,#c4cbc8)]"
+                  >
+                    Notatka (dopisze się do linku paczki i maila)
+                  </label>
+                  <textarea
+                    id="notebook-note"
+                    rows={2}
+                    value={customNote}
+                    onChange={(e) => setCustomNote(e.target.value)}
+                    placeholder="np. Przeczytaj przed startem strony..."
+                    className="w-full px-3 py-1.5 text-xs border rounded-lg bg-[var(--md-sys-color-surface,#09090b)] border-[var(--md-sys-color-outline,#5d6663)] text-[var(--md-sys-color-on-surface,#f1f3f2)] placeholder:text-[var(--md-sys-color-on-surface-muted,#9ca3af)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
+                  />
+                </div>
 
-              {emailError && (
-                <p
-                  role="alert"
-                  className="pt-1 font-mono text-[11px] text-rose-400"
-                >
-                  {emailError}
-                </p>
-              )}
-            </div>
+                <div>
+                  <label
+                    htmlFor="notebook-email"
+                    className="block mb-1 text-[11px] text-[var(--md-sys-color-on-surface-variant,#c4cbc8)]"
+                  >
+                    E-mail odbiorcy (opcjonalnie)
+                  </label>
+                  <input
+                    id="notebook-email"
+                    type="email"
+                    value={recipientEmail}
+                    onChange={(e) => setRecipientEmail(e.target.value)}
+                    placeholder="np. kontakt@twoja-firma.pl"
+                    className="w-full h-9 px-3 text-xs border rounded-lg bg-[var(--md-sys-color-surface,#09090b)] border-[var(--md-sys-color-outline,#5d6663)] text-[var(--md-sys-color-on-surface,#f1f3f2)] placeholder:text-[var(--md-sys-color-on-surface-muted,#9ca3af)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                  <button
+                    type="button"
+                    disabled={sendingEmail}
+                    onClick={handleSendNotebookEmail}
+                    className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold transition-colors rounded-lg cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed bg-[var(--md-sys-color-primary,#2effb5)] text-[var(--md-sys-color-on-primary,#041f16)] hover:bg-[var(--md-sys-color-primary-hover,#5cffc4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
+                  >
+                    {sendingEmail ? (
+                      <Loader2
+                        className="w-3.5 h-3.5 animate-spin shrink-0"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <Send className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>
+                      {sendingEmail ? 'Wysyłanie...' : 'Wyślij e-mail'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyText}
+                    className="inline-flex items-center gap-1.5 h-9 px-3 text-xs font-medium border rounded-lg cursor-pointer border-[var(--md-sys-color-outline,#5d6663)] bg-[var(--md-sys-color-surface-container,#121716)] text-[var(--md-sys-color-on-surface,#f1f3f2)] hover:border-[var(--md-sys-color-primary,#2effb5)] hover:text-[var(--md-sys-color-primary,#2effb5)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
+                  >
+                    {copiedText ? (
+                      <>
+                        <Check
+                          className="w-3.5 h-3.5 text-[var(--md-sys-color-primary,#2effb5)] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Skopiowano</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy
+                          className="w-3.5 h-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Kopiuj listę</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {emailError && (
+                  <p
+                    role="alert"
+                    className="pt-1 font-mono text-[11px] text-rose-400"
+                  >
+                    {emailError}
+                  </p>
+                )}
+              </div>
+            )}
           </>
         )}
       </aside>

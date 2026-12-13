@@ -72,6 +72,7 @@ export function AmbientKeywordGrid({
   paddingClassName = 'px-3 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20',
 }: AmbientKeywordGridProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isDesktopOrTablet, setIsDesktopOrTablet] = useState<boolean>(false);
   const [isInView, setIsInView] = useState<boolean>(false);
   const [highlightedIndices, setHighlightedIndices] = useState<number[]>([]);
 
@@ -83,6 +84,26 @@ export function AmbientKeywordGrid({
   }, [keywords]);
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia('(min-width: 768px)');
+
+    const updateMatch = () => {
+      const matches = mediaQuery.matches;
+      setIsDesktopOrTablet(matches);
+      if (!matches) {
+        setIsInView(false);
+        setHighlightedIndices([]);
+      }
+    };
+
+    updateMatch();
+    mediaQuery.addEventListener('change', updateMatch);
+
+    return () => mediaQuery.removeEventListener('change', updateMatch);
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktopOrTablet) return;
+
     const element = containerRef.current;
     if (!element) return;
 
@@ -101,14 +122,16 @@ export function AmbientKeywordGrid({
     observer.observe(element);
 
     return () => observer.disconnect();
-  }, []);
+  }, [isDesktopOrTablet]);
 
   useEffect(() => {
+    if (!isDesktopOrTablet || !isInView) return;
+
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    if (!isInView || prefersReducedMotion) return;
+    if (prefersReducedMotion) return;
 
     const initialTimeoutId = window.setTimeout(() => {
       setHighlightedIndices(pickRandomFromPool(perimeterPool, 2));
@@ -122,21 +145,21 @@ export function AmbientKeywordGrid({
       window.clearTimeout(initialTimeoutId);
       window.clearInterval(intervalId);
     };
-  }, [isInView, perimeterPool]);
+  }, [isDesktopOrTablet, isInView, perimeterPool]);
 
   return (
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="absolute inset-0 z-0 overflow-hidden bg-transparent pointer-events-none"
+      className="absolute inset-0 z-0 hidden overflow-hidden bg-transparent pointer-events-none md:block"
     >
       <div
-        className={`grid w-full h-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 ${paddingClassName}`}
+        className={`grid w-full h-full grid-cols-3 lg:grid-cols-4 ${paddingClassName}`}
         style={{
           maskImage:
-            'radial-gradient(ellipse 56% 52% at 50% 50%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.42) 62%, black 92%)',
+            'radial-gradient(ellipse 56% 52% at 50% 50%, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.48) 62%, black 92%)',
           WebkitMaskImage:
-            'radial-gradient(ellipse 56% 52% at 50% 50%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.42) 62%, black 92%)',
+            'radial-gradient(ellipse 56% 52% at 50% 50%, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.48) 62%, black 92%)',
         }}
       >
         {keywords.map((label, index) => {
@@ -154,8 +177,8 @@ export function AmbientKeywordGrid({
               <span
                 className={`font-mono md-label-sm uppercase tracking-[0.2em] transition-all duration-700 ease-in-out ${
                   isHighlighted
-                    ? 'text-[var(--md-sys-color-primary)] opacity-60 drop-shadow-[0_0_12px_rgba(46,255,181,0.42)]'
-                    : 'text-[var(--md-sys-color-on-surface)] opacity-[0.06]'
+                    ? 'text-[var(--md-sys-color-primary,#2effb5)] opacity-75 drop-shadow-[0_0_12px_rgba(46,255,181,0.42)]'
+                    : 'text-[var(--md-sys-color-on-surface,#f1f3f2)] opacity-15'
                 }`}
               >
                 {label}

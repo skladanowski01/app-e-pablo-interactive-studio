@@ -1,7 +1,7 @@
 // src/components/brief/BriefFrom.tsx
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 import {
   BRIEF_FEATURES,
@@ -42,6 +42,16 @@ export function BriefForm() {
   >('idle');
   const [serverError, setServerError] = useState<string>('');
   const [submittedEmail, setSubmittedEmail] = useState<string>('');
+  const successRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (status === 'success' && successRef.current) {
+      successRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }
+  }, [status]);
 
   const handleFieldChange = (
     field: keyof BriefFormData,
@@ -153,12 +163,13 @@ export function BriefForm() {
   const inputClass =
     'w-full min-w-0 px-4 py-3 text-base sm:text-sm border rounded-lg bg-zinc-950/80 border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2effb5]';
 
-  if (status === 'success') {
+    if (status === 'success') {
     return (
       <div
+        ref={successRef}
         role="status"
         aria-live="polite"
-        className="py-10 text-center border-t border-b border-[#2effb5]/40"
+        className="py-12 text-center scroll-mt-32"
       >
         <CheckCircle2
           className="w-10 h-10 mx-auto mb-4 text-[#2effb5]"
@@ -176,6 +187,7 @@ export function BriefForm() {
       </div>
     );
   }
+
 
   return (
     <form

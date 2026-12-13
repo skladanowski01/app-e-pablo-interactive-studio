@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
+import { useEffect, useRef, useState, FormEvent } from 'react';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 interface FormState {
@@ -40,6 +40,18 @@ export function ContactForm() {
     'idle' | 'submitting' | 'success' | 'error'
   >('idle');
   const [serverError, setServerError] = useState<string>('');
+  const [submittedEmail, setSubmittedEmail] = useState<string>('');
+  const successRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (status === 'success' && successRef.current) {
+      successRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }
+  }, [status]);
+
 
   const validate = (): boolean => {
     const nextErrors: FormErrors = {};
@@ -68,7 +80,7 @@ export function ContactForm() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
+    setSubmittedEmail(formData.email.trim());
     if (formData.honeypot) return;
     if (!validate()) return;
 
@@ -122,35 +134,38 @@ export function ContactForm() {
   const inputBaseClass =
     'w-full min-w-0 px-4 py-3 rounded-xl bg-zinc-950 border text-zinc-100 text-base sm:text-sm transition-colors placeholder:text-zinc-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400';
 
-  if (status === 'success') {
+    if (status === 'success') {
     return (
       <div
+        ref={successRef}
         role="status"
         aria-live="polite"
-        className="flex flex-col items-start justify-center p-6 border sm:p-8 md:p-12 rounded-2xl border-emerald-500/40 bg-emerald-950/20"
+        className="py-12 text-center scroll-mt-32"
       >
         <CheckCircle2
-          className="w-10 h-10 mb-4 text-emerald-400"
+          className="w-10 h-10 mx-auto mb-4 text-[#2effb5]"
           aria-hidden="true"
         />
         <h2 className="text-2xl font-bold text-zinc-100">
-          Wiadomość wysłana.
+          Dziękuję! Wiadomość została wysłana.
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-          Dziękujemy za kontakt. Kopia potwierdzenia trafiła na Twój adres
-          e-mail. Wrócimy z konkretną odpowiedzią lub wstępną wyceną w ciągu
-          jednego dnia roboczego.
+        <p className="max-w-xl mx-auto mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
+          Kopia potwierdzenia trafiła na adres{' '}
+          <strong className="break-all text-zinc-100">{submittedEmail}</strong>.
+          Wrócę z konkretną odpowiedzią lub wstępną wyceną w ciągu jednego dnia
+          roboczego.
         </p>
         <button
           type="button"
           onClick={() => setStatus('idle')}
-          className="px-5 py-2.5 mt-6 text-xs font-semibold tracking-wider uppercase transition-colors rounded-lg cursor-pointer bg-zinc-100 text-zinc-950 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          className="px-5 py-2.5 mt-6 text-xs font-semibold tracking-wider uppercase transition-colors rounded-lg cursor-pointer bg-zinc-100 text-zinc-950 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2effb5]"
         >
           Wyślij kolejną wiadomość
         </button>
       </div>
     );
   }
+
 
   return (
     <form
