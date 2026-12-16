@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   title: 'Zasady umów i bezpieczeństwo współpracy | E-Pablo',
   description:
     'Sprawdź prostym językiem, na jakich umowach tworzę strony WWW, audyty WCAG 2.2 AA i wizytówki Google Firma. Jasne zasady, które chronią Ciebie i Twój projekt.',
+    alternates: {
+    canonical: '/umowy',
+  },
 };
 
 const CONTRACTS_KEYWORDS: readonly string[] = [

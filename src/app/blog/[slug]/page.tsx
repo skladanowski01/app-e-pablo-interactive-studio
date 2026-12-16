@@ -44,21 +44,31 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: `${post.title} | Poradniki E-Pablo`,
+    return {
+    title: post.title,
     description: post.excerpt,
     alternates: {
-      canonical: `https://e-pablo.pl/blog/${post.slug}`,
+      canonical: `/blog/${post.slug}`,
     },
     openGraph: {
       title: post.title,
       description: post.excerpt,
+      url: `/blog/${post.slug}`,
       type: 'article',
       publishedTime: post.date,
       authors: [post.author.name],
+      images: [
+        {
+          url: '/1200x630.jpeg',
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
     },
   };
 }
+
 
 function BlogPostFallback() {
   return (

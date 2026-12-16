@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: 'Brief na stronę internetową | E-Pablo Rzeszów',
   description:
     'Krótki, nieobowiązkowy formularz briefu na stronę WWW. Pomóż nam poznać cel Twojej firmy — bez trudnego słownictwa i bez zobowiązań.',
+    alternates: {
+    canonical: '/brief',
+  },
 };
 
 export default function BriefPage() {

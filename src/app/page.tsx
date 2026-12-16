@@ -1,4 +1,5 @@
 // src/app/page.tsx
+import type { Metadata } from 'next';
 import { HeroSection } from '@/components/home/HeroSection';
 import ServicesPreviewSection from '@/components/home/ServicesPreviewSection';
 import ArchitectureShowcaseSection from '@/components/home/ArchitectureShowcaseSection';
@@ -7,6 +8,12 @@ import SphereBlogCarousel from '@/components/home/SphereBlogCarousel';
 import BriefIntroSection from '@/components/home/BriefIntroSection';
 import { ConsultationBoundarySection } from '@/components/home/ConsultationBoundarySection';
 import { ContactCtaSection } from '@/components/home/ContactCtaSection';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
 
 export default function HomePage() {
   return (

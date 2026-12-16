@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Oferta i wycena stron WWW',
   description:
     'Kompleksowe usługi cyfrowe dla małych przedsiębiorstw z Rzeszowa i okolic: architektura stron WWW w Next.js, audyty dostępności WCAG 2.2 oraz lokalne pozycjonowanie Google.',
+    alternates: {
+    canonical: '/uslugi',
+  },
 };
 
 const SERVICES = [

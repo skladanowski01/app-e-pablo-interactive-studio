@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: 'O mnie i podejście do pracy',
   description:
     'Poznaj Pawła Składanowskiego i studio E-Pablo z Rzeszowa. Pomagam małym firmom, JDG i osobom prywatnym spokojnie wejść do internetu — bez żargonu i ukrytych abonamentów.',
+    alternates: {
+    canonical: '/o-firmie',
+  },
 };
 
 interface ValueItem {

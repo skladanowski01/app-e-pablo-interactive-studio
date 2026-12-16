@@ -4,6 +4,7 @@
 import { useId, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import Link from 'next/link';
 import { NavigationNode } from '@/types/header/navigation';
 import { useSteeringWheel } from '@/hooks/header/useSteeringWheel';
 import {
@@ -322,14 +323,19 @@ export function HorizonSteeringStage({
             <OrbitalClockDial isActive={isListening} />
           </div>
 
-          {activeItem && (
-            <div className="relative z-10 max-w-[62%] px-2">
+           {activeItem && (
+            <div
+              aria-live="polite"
+              aria-atomic="true"
+              className="relative z-10 max-w-[62%] px-2"
+            >
               <h2 className="sr-only">{activeItem.label}</h2>
               <p className="text-[11px] font-bold leading-tight text-white line-clamp-3 sm:text-sm md:text-base">
                 {activeItem.description}
               </p>
             </div>
           )}
+
         </div>
       </div>
 
@@ -348,14 +354,15 @@ export function HorizonSteeringStage({
             <ChevronLeft className="w-5 h-5" aria-hidden="true" />
           </button>
 
-          <button
-            type="button"
-            onClick={() => handleNavigateToHref(activeItem.href)}
+          <Link
+            href={activeItem.href}
+            onClick={onNavigateStart}
             className="inline-flex items-center justify-center flex-1 min-h-[44px] gap-1.5 px-4 py-2 rounded-full border border-[#2effb5]/50 bg-[#0c2b21]/90 text-xs font-semibold tracking-wide text-[#c7ffeb] hover:bg-[#2effb5] hover:text-zinc-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2effb5]"
           >
             <span className="truncate">Otwórz: {activeItem.label}</span>
             <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </button>
+          </Link>
+
 
           <button
             type="button"

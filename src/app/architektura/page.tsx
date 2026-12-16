@@ -22,6 +22,9 @@ export const metadata: Metadata = {
     'Cztery filary dobrej strony internetowej — prosty przewodnik dla małych firm',
   description:
     'Spokojne wyjaśnienie bez żargonu: 95–100 pkt Lighthouse, widoczność w Google i Mapach, dostępność WCAG 2.2 AA oraz bezpieczeństwo HTTPS. Plus bonus o WordPressie, własności strony i tanim hostingu w SeoHost.pl.',
+    alternates: {
+    canonical: '/architektura',
+  },
 };
 
 interface TocItem {

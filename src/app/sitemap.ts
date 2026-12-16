@@ -34,13 +34,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
-      url: `${baseUrl}/umowy/`,
+      url: `${baseUrl}/brief/`,
       lastModified: now,
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
-      url: `${baseUrl}/projekty/`,
+      url: `${baseUrl}/umowy/`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.8,
@@ -62,6 +62,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/polityka-prywatnosci/`,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.3,
     },
   ];
 

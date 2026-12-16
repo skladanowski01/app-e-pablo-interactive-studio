@@ -201,6 +201,14 @@ export function Footer() {
                 <span>Darmowa wycena</span>
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </Link>
+              <Link
+                href="/polityka-prywatnosci"
+                prefetch={false}
+                className="inline-flex items-center min-h-[var(--md-sys-target-min)] rounded text-[var(--md-sys-color-on-surface-muted)] hover:text-[var(--md-sys-color-on-surface)] md-inline-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring)]"
+              >
+                Polityka prywatności
+              </Link>
+
             </div>
           </div>
         </div>

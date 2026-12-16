@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: 'Kontakt i bezpłatna konsultacja na start | E-Pablo Rzeszów',
   description:
     'Skontaktuj się z E-Pablo w Rzeszowie lub online. Zamów pierwszą stronę WWW, audyt dostępności WCAG 2.2 AA albo bezpłatne sprawdzenie szybkości obecnej strony.',
+    alternates: {
+    canonical: '/kontakt',
+  },
 };
 
 export default function ContactPage() {

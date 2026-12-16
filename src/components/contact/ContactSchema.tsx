@@ -8,7 +8,11 @@ export function ContactSchema() {
     '@id': 'https://e-pablo.pl/#organization',
     name: CONTACT_INFO.companyName,
     url: 'https://e-pablo.pl',
-    logo: 'https://e-pablo.pl/icon.svg',
+    logo: 'https://e-pablo.pl/logo.jpeg',
+    image: [
+      'https://e-pablo.pl/1200x630.jpeg',
+      'https://e-pablo.pl/logoOpis.jpeg',
+    ],
     telephone: CONTACT_INFO.phoneDisplay,
     email: CONTACT_INFO.email,
     taxID: CONTACT_INFO.nip,
@@ -38,7 +42,6 @@ export function ContactSchema() {
       CONTACT_INFO.googleBusinessUrl,
       CONTACT_INFO.githubUrl,
       CONTACT_INFO.linkedinUrl,
-      CONTACT_INFO.vercelUrl,
     ],
   };
 

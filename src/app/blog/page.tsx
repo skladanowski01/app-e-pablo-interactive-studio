@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   title: 'Baza wiedzy dla początkujących firm | E-Pablo Rzeszów',
   description:
     'Proste poradniki o tworzeniu pierwszej strony WWW, wynikach 95+ pkt w Google Lighthouse, wizytówce Google Firma oraz dostępności WCAG 2.2 AA.',
+    alternates: {
+    canonical: '/blog',
+  },
 };
 
 export default function BlogIndexPage() {

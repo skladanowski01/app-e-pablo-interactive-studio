@@ -6,6 +6,8 @@ import FadePageShell from '@/components/ui-home/FadePageShell';
 import { Footer } from '@/components/home/Footer';
 import { GlobalScrollProgress } from '@/components/ui-home/GlobalScrollProgress';
 import { ContactSchema } from '@/components/contact/ContactSchema';
+import { GoogleAnalytics } from '@next/third-parties/google';
+import { CookieConsentBanner } from '@/components/analytics/CookieConsentBanner';
 import './globals.css';
 
 export const viewport: Viewport = {
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
     'Google Firma',
   ],
   verification: {
-  google: '9f3f4d30355d8790',
+    google: '9f3f4d30355d8790',
   },
   authors: [{ name: 'Paweł Składanowski', url: 'https://e-pablo.pl' }],
   creator: 'Paweł Składanowski',
@@ -46,9 +48,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     title: 'E-Pablo Studio | Strony WWW, WCAG 2.2 AA i start w Google',
     description:
@@ -57,20 +56,31 @@ export const metadata: Metadata = {
     siteName: 'E-Pablo Studio',
     locale: 'pl_PL',
     type: 'website',
+    images: [
+      {
+        url: '/1200x630.jpeg',
+        width: 1200,
+        height: 630,
+        alt: 'E-Pablo Studio Interaktywne — Strony WWW i WCAG 2.2 AA',
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'E-Pablo Studio | Strony WWW, WCAG 2.2 AA i start w Google',
     description:
       'Nowoczesne strony internetowe, dostępność cyfrowa WCAG 2.2 AA oraz wsparcie na start dla małych firm w Rzeszowie i zdalnie w całej Polsce.',
+    images: ['/1200x630.jpeg'],
   },
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/logo.jpeg', type: 'image/jpeg' }],
   },
   other: {
     'service-doc': '/.well-known/ai-catalog.json',
   },
 };
+
 
 function SkipToContentLink() {
   return (
@@ -88,8 +98,11 @@ interface RootLayoutProps {
 }
 
 export default function RootLayout({ children }: RootLayoutProps) {
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
   return (
     <html lang="pl" suppressHydrationWarning>
+      
       <body className="antialiased text-zinc-100 selection:bg-zinc-800 selection:text-white">
         <ContactSchema />
         <SkipToContentLink />
@@ -104,7 +117,14 @@ export default function RootLayout({ children }: RootLayoutProps) {
           </main>
           <Footer />
         </SmoothScrollProvider>
+
+        {process.env.NODE_ENV === 'production' && gaId && (
+          <GoogleAnalytics gaId={gaId} />
+        )}
+        
+        <CookieConsentBanner gaId={gaId} />
       </body>
     </html>
   );
 }
+
