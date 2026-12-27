@@ -6,7 +6,6 @@ import FadePageShell from '@/components/ui-home/FadePageShell';
 import { Footer } from '@/components/home/Footer';
 import { GlobalScrollProgress } from '@/components/ui-home/GlobalScrollProgress';
 import { ContactSchema } from '@/components/contact/ContactSchema';
-import { GoogleAnalytics } from '@next/third-parties/google';
 import { CookieConsentBanner } from '@/components/analytics/CookieConsentBanner';
 import './globals.css';
 
@@ -73,7 +72,7 @@ export const metadata: Metadata = {
     images: ['/1200x630.jpeg'],
   },
   icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    icon: [{ url: '/logo.ico', sizes: 'any' }],
     apple: [{ url: '/logo.jpeg', type: 'image/jpeg' }],
   },
   other: {
@@ -116,13 +115,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
             </FadePageShell>
           </main>
           <Footer />
-        </SmoothScrollProvider>
-
-        {process.env.NODE_ENV === 'production' && gaId && (
-          <GoogleAnalytics gaId={gaId} />
-        )}
+        </SmoothScrollProvider>    
         
-        <CookieConsentBanner gaId={gaId} />
+        <CookieConsentBanner gaId={gaId} />        
       </body>
     </html>
   );

@@ -8,6 +8,7 @@ import SphereBlogCarousel from '@/components/home/SphereBlogCarousel';
 import BriefIntroSection from '@/components/home/BriefIntroSection';
 import { ConsultationBoundarySection } from '@/components/home/ConsultationBoundarySection';
 import { ContactCtaSection } from '@/components/home/ContactCtaSection';
+import WyszukiwarkaDotacji from '@/components/home/WyszukiwarkaDotacji';
 
 export const metadata: Metadata = {
   alternates: {
@@ -21,25 +22,28 @@ export default function HomePage() {
       {/* 1. HERO: Prosty start bez żargonu */}
       <HeroSection />
 
-      {/* 2. USŁUGI: Z czym możesz do mnie przyjść (4 konkretne potrzeby) */}
-      <ServicesPreviewSection />
+      {/* 2. DOTACJE: Wyszukiwarka dotacji */}
+      <WyszukiwarkaDotacji/>          
+      
+      {/* 3. USŁUGI: Z czym możesz do mnie przyjść (4 konkretne potrzeby) */}
+      <ServicesPreviewSection />      
 
-      {/* 3. FUNDAMENTY I KOSZTY: 4 filary jakości oraz koszty domeny i serwera */}
+      {/* 4. FUNDAMENTY I KOSZTY: 4 filary jakości oraz koszty domeny i serwera */}
       <ArchitectureShowcaseSection />
 
-      {/* 4. O FIRMIE: Poznaj mnie bliżej — ludzka twarz studia */}
+      {/* 5. O FIRMIE: Poznaj mnie bliżej — ludzka twarz studia */}
       <AboutCompanyPreviewSection />
 
-      {/* 5. PORADNIKI: Darmowa baza wiedzy bez trudnych słów (/blog) */}
+      {/* 6. PORADNIKI: Darmowa baza wiedzy bez trudnych słów (/blog) */}
       <SphereBlogCarousel />
 
-      {/* 6. BRIEF: Nieobowiązkowe pytania na spokojnie przed rozmową */}
+      {/* 7. BRIEF: Nieobowiązkowe pytania na spokojnie przed rozmową */}
       <BriefIntroSection />
 
-      {/* 7. ZASADY WSPÓŁPRACY: Gdzie kończy się darmowa rozmowa, a zaczyna umowa */}
+      {/* 8. ZASADY WSPÓŁPRACY: Gdzie kończy się darmowa rozmowa, a zaczyna umowa */}
       <ConsultationBoundarySection />
 
-      {/* 8. KONTAKT CTA: Pierwszy krok bez zobowiązań */}
+      {/* 9. KONTAKT CTA: Pierwszy krok bez zobowiązań */}
       <ContactCtaSection />
     </div>
   );
