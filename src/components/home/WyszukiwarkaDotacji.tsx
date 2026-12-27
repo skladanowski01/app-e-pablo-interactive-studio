@@ -307,61 +307,73 @@ export default function WyszukiwarkaDotacji() {
           </p>
         )}
 
-        {/* Lista wyników w siatce 2-kolumnowej od md */}
-        <div className="mt-4 grid grid-cols-1 gap-4 text-left md:grid-cols-2">
-          {wyniki.map((item, idx) => (
-            <article
-              key={`${item.link}-${idx}`}
-              className="flex flex-col justify-between rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container)] p-5 transition hover:border-zinc-500"
-            >
-              <div>
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--md-sys-color-primary)]">
-                  <span>Kategoria: {item.kategoria || "ogólne"}</span>
-                  <div className="flex items-center gap-3">
-                    {item.kwotaEtykieta && (
-                      <span className="rounded bg-[#2effb5]/15 px-2 py-0.5 text-zinc-100">
-                        Wykryto: {item.kwotaEtykieta}
-                      </span>
-                    )}
-                    {(fraza.trim() !== "" || aktywnyFiltr !== null) && (
-                      <span className="text-zinc-300">
-                        Trafność: {item.punkty} pkt
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <h3 className="text-lg font-semibold leading-snug text-white">
-                  {item.tytul}
-                </h3>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-4">
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--md-sys-color-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
+        {/* Przewijany kontener wyników — trzyma sekcję w ryzach 100dvh */}
+        {!ladowanie && !blad && wyniki.length > 0 && (
+          <div
+            role="region"
+            aria-label="Lista znalezionych dotacji"
+            tabIndex={0}
+            className="mt-4 max-h-[38vh] overflow-y-auto rounded-xl pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
+          >
+            <div className="grid grid-cols-1 gap-3 text-left md:grid-cols-2">
+              {wyniki.map((item, idx) => (
+                <article
+                  key={`${item.link}-${idx}`}
+                  className="flex flex-col justify-between rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container)] p-4 transition hover:border-zinc-500"
                 >
-                  Zobacz ogłoszenie →
-                  <span className="sr-only"> (otwiera się w nowej karcie)</span>
-                </a>
+                  <div>
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--md-sys-color-primary)]">
+                      <span>Kategoria: {item.kategoria || "ogólne"}</span>
+                      <div className="flex items-center gap-3">
+                        {item.kwotaEtykieta && (
+                          <span className="rounded bg-[#2effb5]/15 px-2 py-0.5 text-zinc-100">
+                            Wykryto: {item.kwotaEtykieta}
+                          </span>
+                        )}
+                        {(fraza.trim() !== "" || aktywnyFiltr !== null) && (
+                          <span className="text-zinc-300">
+                            Trafność: {item.punkty} pkt
+                          </span>
+                        )}
+                      </div>
+                    </div>
 
-                {item.kwotaZl && (
-                  <button
-                    type="button"
-                    onClick={() => dodajKwote(item, idx)}
-                    className="min-h-[44px] cursor-pointer rounded-lg border border-zinc-600 bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-100 transition hover:border-[var(--md-sys-color-primary)] hover:text-[var(--md-sys-color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
-                  >
-                    + Dodaj kwotę ({item.kwotaEtykieta})
-                  </button>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
+                    <h3 className="text-base font-semibold leading-snug text-white">
+                      {item.tytul}
+                    </h3>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-center gap-4">
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--md-sys-color-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
+                    >
+                      Zobacz ogłoszenie →
+                      <span className="sr-only">
+                        {" "}
+                        (otwiera się w nowej karcie)
+                      </span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => dodajKwote(item, idx)}
+                      className="min-h-[44px] cursor-pointer rounded-lg border border-zinc-600 bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-100 transition hover:border-[var(--md-sys-color-primary)] hover:text-[var(--md-sys-color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-focus-ring,#2effb5)]"
+                    >
+                      {item.kwotaEtykieta
+                        ? `+ Dodaj kwotę (${item.kwotaEtykieta})`
+                        : "+ Dodaj do budżetu"}
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
-
 }
+

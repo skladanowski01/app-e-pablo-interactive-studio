@@ -40,6 +40,8 @@ export function policzPunkty(
     szukaneSlowo: string,
     aktywnyFiltr: SzybkiFiltr | null,
 ): number {
+    if (!czyToDotacja(tytul, kategoria)) return 0;
+    
     const fraza = szukaneSlowo.trim().toLowerCase();
     const tytulMaly = (tytul || "").toLowerCase();
     const kategoriaMala = (kategoria || "").toLowerCase();
@@ -68,4 +70,73 @@ export function policzPunkty(
     }
 
     return punkty;
+}
+
+// Słowa, które MUSZĄ pojawić się w tytule lub kategorii (przynajmniej jedno)
+const SLOWA_DOTACYJNE = [
+  "dotacj",
+  "dofinansow",
+  "nabór",
+  "nabor",
+  "fundusz",
+  "premie",
+  "stypendi",
+  "grant",
+  "wsparcie",
+  "pfron",
+  "kpo",
+  "unijn",
+  "pożyczk",
+  "pozyczk",
+  "bon ",
+  "czyste powietrze",
+  "baza usług rozwojowych",
+  "biznes.gov",
+];
+
+// Słowa, które NATYCHMIAST odrzucają ogłoszenie
+const CZARNA_LISTA = [
+  "policj",
+  "areszt",
+  "oszust",
+  "nieczynny",
+  "nieczynne",
+  "życzenia",
+  "zyczenia",
+  "wypadek",
+  "zabójstw",
+  "pożar",
+  "pozar",
+  "lasów",
+  "lasow",
+  "topr",
+  "abw",
+  "rekrutacja",
+  "stanowiska pracy",
+  "służbie cywilnej",
+  "briefing",
+  "papierosy",
+  "papierosów",
+  "kwiatomat",
+  "podwójnym gazie",
+  "wigilijn",
+  "świąteczn",
+  "swiateczn",
+  "ewakuowali",
+  "zatrzymali",
+  "zatrzymany",
+  "wyłudzali",
+  "wyludzali",
+  "strona główna",
+  "logowanie",
+  "zmiana adresu",
+];
+
+export function czyToDotacja(tytul: string, kategoria?: string): boolean {
+  const tekst = `${tytul} ${kategoria || ""}`.toLowerCase();
+
+  const maZakazane = CZARNA_LISTA.some((slowo) => tekst.includes(slowo));
+  if (maZakazane) return false;
+
+  return SLOWA_DOTACYJNE.some((slowo) => tekst.includes(slowo));
 }
